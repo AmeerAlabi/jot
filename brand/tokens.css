@@ -1,0 +1,29 @@
+/* Jot brand tokens — single source of truth for the app and brand sheet */
+:root {
+  /* Core */
+  --ink: #12372A;          /* deep ink green: trust, money */
+  --ink-2: #1D4D3B;
+  --ink-3: #2F6B53;
+  --paper: #FAF4E6;        /* warm notebook paper */
+  --paper-2: #F2E9D3;
+  --paper-3: #E6DABD;
+  --marigold: #F2A81D;     /* the pen: highlights, primary action */
+  --marigold-2: #FFD27A;
+  --debt: #C8402B;         /* money owed / alerts only */
+  --ok: #2E8B57;           /* paid / passed check */
+  --text: #17231D;
+  --muted: #5F6B63;
+  --line: rgba(18, 55, 42, 0.14);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Shape */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --shadow: 0 1px 0 rgba(18,55,42,.06), 0 8px 24px rgba(18,55,42,.08);
+}
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }

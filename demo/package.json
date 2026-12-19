@@ -1,0 +1,1 @@
+{ "name": "jot-demo", "private": true, "type": "module", "devDependencies": { "playwright-core": "^1.50.0", "ffmpeg-static": "^5.2.0" } }

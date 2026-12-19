@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep the template, ignore real env files
+!.env.example
+
+/demo/node_modules
+/demo/out
+
+*.mp3
+
+guide.md
+demo/*.log

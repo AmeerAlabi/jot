@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jot — Brand Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--text);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;line-height:1.05}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);margin-bottom:14px}
+  h2{font-size:34px;margin-bottom:28px;color:var(--ink)}
+
+  /* Hero */
+  .hero{background:var(--ink);color:var(--paper);padding:88px 0 96px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0 39px,rgba(250,244,230,.07) 39px 40px);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:72px;top:0;bottom:0;width:2px;background:rgba(242,168,29,.45)}
+  .hero .wrap{position:relative;z-index:1}
+  .lockup{display:flex;align-items:center;gap:18px;margin-bottom:36px}
+  .lockup svg{width:72px;height:72px}
+  .wordmark{font-family:var(--font-display);font-weight:800;font-size:64px;letter-spacing:-.04em;color:var(--paper)}
+  .wordmark i{font-style:normal;color:var(--marigold)}
+  .hero h1{font-size:clamp(40px,7vw,76px);max-width:14ch;font-weight:800}
+  .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(242,168,29,.85) 62% 92%,transparent 92%)}
+  .hero p{margin-top:22px;max-width:44ch;font-size:19px;color:var(--paper-3)}
+
+  /* Logo */
+  .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .tile{border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:190px;border:1px solid var(--line)}
+  .tile small{font-family:var(--font-mono);font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.1em}
+  .t-paper{background:var(--paper-2)} .t-ink{background:var(--ink);color:var(--paper)} .t-gold{background:var(--marigold);color:var(--ink)}
+  .mark{width:84px;height:84px}
+  .wm{font-family:var(--font-display);font-weight:800;font-size:48px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+  .wm svg{width:44px;height:44px}
+  .rules{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:15px;color:var(--muted)}
+  .rules b{color:var(--ink)}
+
+  /* Palette */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#fff}
+  .sw div{height:110px}
+  .sw p{padding:10px 12px;font-size:13px}
+  .sw b{display:block;font-family:var(--font-display);font-size:15px;color:var(--ink)}
+  .sw code{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+
+  /* Type */
+  .type{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.type{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+  .big{font-family:var(--font-display);font-weight:800;font-size:56px;letter-spacing:-.03em;color:var(--ink);line-height:1}
+  .money{font-family:var(--font-display);font-weight:700;font-size:40px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .money.debt{color:var(--debt)}
+
+  /* UI sample */
+  .phone-row{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:32px;align-items:start}
+  @media(max-width:820px){.phone-row{grid-template-columns:1fr}}
+  .phone{background:var(--paper);border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);overflow:hidden}
+  .bar{background:var(--ink);color:var(--paper);padding:14px 18px;display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700}
+  .bar svg{width:28px;height:28px}
+  .bar span{margin-left:auto;font:500 12px var(--font-mono);color:var(--marigold-2)}
+  .chat{padding:18px;display:flex;flex-direction:column;gap:12px;background:
+      repeating-linear-gradient(to bottom,transparent 0 31px,rgba(18,55,42,.06) 31px 32px),var(--paper)}
+  .bub{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px}
+  .me{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:6px}
+  .bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 14px var(--font-body);padding:9px 14px;border-radius:999px}
+  .opt.pri{background:var(--marigold);border-color:var(--marigold)}
+  .chip{display:inline-flex;gap:6px;align-items:center;font:700 12px var(--font-body);padding:4px 10px;border-radius:999px}
+  .chip.ok{background:rgba(46,139,87,.14);color:var(--ok)}
+  .chip.debt{background:rgba(200,64,43,.12);color:var(--debt)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+  .mic{display:flex;gap:10px;padding:14px 16px;background:#fff;border-top:1px solid var(--line);align-items:center}
+  .mic .in{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:var(--muted);font-size:14px}
+  .mic .btn{width:46px;height:46px;border-radius:50%;background:var(--marigold);display:grid;place-items:center;color:var(--ink);font-size:20px}
+  .trace{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:20px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9}
+  .trace h3{font-family:var(--font-display);font-size:16px;color:var(--marigold);margin-bottom:8px}
+  .trace .l{display:flex;gap:10px}
+  .trace .k{color:var(--marigold-2);min-width:74px}
+  .trace .p{color:#7FD6A4} .trace .f{color:#FF9C8B}
+
+  /* Voice */
+  .voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .voice .card p{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--ink);margin-bottom:8px}
+  .voice .card small{color:var(--muted)}
+  .no{text-decoration:line-through;color:var(--debt)}
+  footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lockup">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FAF4E6"/><path d="M37 25 V40 a10 10 0 0 1 -10 10 H23" fill="none" stroke="#12372A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13.5" r="5" fill="#F2A81D"/></svg>
+      <div class="wordmark">jot</div>
+    </div>
+    <h1>Just say it. <em>Jot</em> am down.</h1>
+    <p>Voice, text and notebook photos become clean books: sales, stock and debts, with advice on who to trust.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">01 · Logo</div>
+    <h2>A "j" written in one pen stroke</h2>
+    <div class="logos">
+      <div class="tile t-paper"><svg class="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#12372A"/><path d="M37 25 V40 a10 10 0 0 1 -10 10 H23" fill="none" stroke="#FAF4E6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13.5" r="5" fill="#F2A81D"/></svg><small>App icon · on paper</small></div>
+      <div class="tile t-ink"><div class="wm"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FAF4E6"/><path d="M37 25 V40 a10 10 0 0 1 -10 10 H23" fill="none" stroke="#12372A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13.5" r="5" fill="#F2A81D"/></svg>jot</div><small>Lockup · on ink</small></div>
+      <div class="tile t-gold"><div class="wm"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#12372A"/><path d="M37 25 V40 a10 10 0 0 1 -10 10 H23" fill="none" stroke="#FAF4E6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13.5" r="5" fill="#FAF4E6"/></svg>jot</div><small>Lockup · on marigold</small></div>
+    </div>
+    <div class="rules">
+      <p><b>The dot is the pen.</b> The marigold dot is the ink drop of a quick note. It is also the single accent we use for "do this next".</p>
+      <p><b>One stroke.</b> The "j" is a single rounded line, as if jotted in a market stall in a second.</p>
+      <p><b>Always lowercase "jot".</b> Never "Jotto" or "Jotter". Keep clear space equal to the dot's diameter.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">02 · Colour</div>
+    <h2>Ink, paper, and one pen</h2>
+    <div class="swatches">
+      <div class="sw"><div style="background:#12372A"></div><p><b>Ink Green</b><code>#12372A</code>Trust, headers, text on paper</p></div>
+      <div class="sw"><div style="background:#FAF4E6"></div><p><b>Notebook Paper</b><code>#FAF4E6</code>Backgrounds</p></div>
+      <div class="sw"><div style="background:#F2A81D"></div><p><b>Marigold</b><code>#F2A81D</code>Primary action, highlights</p></div>
+      <div class="sw"><div style="background:#C8402B"></div><p><b>Debt Red</b><code>#C8402B</code>Money owed, alerts only</p></div>
+      <div class="sw"><div style="background:#2E8B57"></div><p><b>Paid Green</b><code>#2E8B57</code>Paid, check passed</p></div>
+      <div class="sw"><div style="background:#2F6B53"></div><p><b>Leaf</b><code>#2F6B53</code>Secondary, icons</p></div>
+    </div>
+    <p style="margin-top:18px;color:var(--muted)">Rule: red is for debt and danger and nothing else. Marigold is used once per screen for the next action.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">03 · Type</div>
+    <h2>Friendly headlines, honest numbers</h2>
+    <div class="type">
+      <div class="card"><div class="eyebrow">Display · Bricolage Grotesque</div><div class="big">Who owes you?</div><p style="margin-top:12px;color:var(--muted)">Headlines and the wordmark. Weights 700 and 800.</p></div>
+      <div class="card"><div class="eyebrow">Body · DM Sans</div><p style="font-size:18px">Sold 3 bags of rice for ₦45,000. Sade still owes ₦20,000. I will remind her on Friday.</p><p style="margin-top:12px;color:var(--muted)">Chat, labels, buttons. Weights 400, 500, 700.</p></div>
+      <div class="card"><div class="eyebrow">Money · tabular numerals</div><div class="money">₦45,000</div><div class="money debt">₦20,000 owed</div><p style="margin-top:12px;color:var(--muted)">Amounts always use tabular figures so columns line up like a ledger.</p></div>
+      <div class="card"><div class="eyebrow">Trace · JetBrains Mono</div><p style="font-family:var(--font-mono);font-size:14px">plan → add_sale → evaluator ✓</p><p style="margin-top:12px;color:var(--muted)">Agent trace and code-like details only.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">04 · Interface</div>
+    <h2>Chat first, trace beside it</h2>
+    <div class="phone-row">
+      <div class="phone">
+        <div class="bar"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FAF4E6"/><path d="M37 25 V40 a10 10 0 0 1 -10 10 H23" fill="none" stroke="#12372A" stroke-width="7" stroke-linecap="round"/><circle cx="37" cy="13.5" r="5" fill="#F2A81D"/></svg>Mama Sade Provisions<span>checked ✓</span></div>
+        <div class="chat">
+          <div class="bub me">Sold 3 bags rice 45k, Sade owes 20k</div>
+          <div class="bub bot">Which Sade?
+            <div class="opts" style="margin-top:10px"><button class="opt">Sade Tailor</button><button class="opt">Sade Bello</button></div>
+          </div>
+          <div class="bub me">Sade Tailor</div>
+          <div class="bub bot">
+            <div class="row"><b>Jot am down.</b><span class="chip ok">✓ checked</span></div>
+            <div class="row" style="margin-top:8px"><span>3 bags rice</span><b class="num">₦45,000</b></div>
+            <div class="row"><span>Paid now</span><b class="num">₦25,000</b></div>
+            <div class="row"><span>Sade Tailor owes</span><b class="num" style="color:var(--debt)">₦20,000</b></div>
+            <div class="opts" style="margin-top:10px"><button class="opt pri">Remind her</button><button class="opt">Undo</button></div>
+          </div>
+        </div>
+        <div class="mic"><div class="in">Say it or type it…</div><div class="btn">●</div></div>
+      </div>
+      <div class="trace">
+        <h3>Agent trace</h3>
+        <div class="l"><span class="k">plan</span><span>add_sale(rice, qty 3, 45000 total)</span></div>
+        <div class="l"><span class="k">evaluator</span><span class="f">✗ 2 customers match "Sade" → ask</span></div>
+        <div class="l"><span class="k">question</span><span>Sade Tailor / Sade Bello</span></div>
+        <div class="l"><span class="k">user</span><span>Sade Tailor</span></div>
+        <div class="l"><span class="k">tool</span><span>add_sale · total 45000 · paid 25000</span></div>
+        <div class="l"><span class="k">evaluator</span><span class="p">✓ 1 line total = qty × price</span></div>
+        <div class="l"><span class="k">evaluator</span><span class="p">✓ debt 20000 = total − paid</span></div>
+        <div class="l"><span class="k">evaluator</span><span class="p">✓ stock 12 → 9</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">05 · Voice</div>
+    <h2>Plain, warm, never pushy</h2>
+    <div class="voice">
+      <div class="card"><p>"Jot am down."</p><small>Confirming a record. Short, a little Pidgin.</small></div>
+      <div class="card"><p>"Which Sade?"</p><small>One short question. Always tappable options.</small></div>
+      <div class="card"><p>"Based only on your own records."</p><small>How we phrase credit advice. We never say <span class="no">credit score</span>.</small></div>
+      <div class="card"><p>"Self-reported. Not audited."</p><small>Honest footer on every income record.</small></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Jot brand sheet v1 · Test data only · Tokens live in <code>brand/tokens.css</code></div></footer>
+
+</body>
+</html>
