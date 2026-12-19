@@ -12,13 +12,16 @@ export const startOfToday = () => { const now = Date.now(); return new Date(Math
 const singular = (s: string) => s.toLowerCase().trim().replace(/(es|s)$/, (m) => (m === "es" ? "e" : ""));
 export const sameItem = (a: string, b: string) => a.toLowerCase().trim() === b.toLowerCase().trim() || singular(a) === singular(b);
 
+// Short-lived cache: serverless instances (and a reset from another instance) can replace the shop row at any time.
 let shopCache: { id: string; name: string } | null = null;
-export const clearShopCache = () => { shopCache = null; };
+let shopCachedAt = 0;
+export const clearShopCache = () => { shopCache = null; shopCachedAt = 0; };
 export async function getShop() {
-  if (shopCache) return shopCache;
+  if (shopCache && Date.now() - shopCachedAt < 4000) return shopCache;
   const rows = must(await db.from("shops").select("*").limit(1), "shop");
   if (!rows.length) throw new Error("NO_SHOP");
   shopCache = rows[0];
+  shopCachedAt = Date.now();
   return shopCache!;
 }
 

@@ -52,3 +52,6 @@ Scripting the demo video with a real browser exposed a bug no unit test could: i
 
 ## 17. Video tooling mistakes (time lost, honestly)
 Cutting a 1080p video in one ffmpeg pass ran out of memory and corrupted the file; fixed by encoding piece by piece. I also stopped the wrong background process during a render, which lost one full recording pass. Captions were first too short to read after speeding up the video; fixed by measuring a reading time for every caption and never speeding those parts up.
+
+## 18. Worked locally, broke on the public site
+After deploying to Vercel the live app showed an empty shop. **Cause:** the server remembered the shop's id forever, but my local resets (same database) had replaced the shop, so the live instance pointed at a deleted row. A bug that tests on one machine could never show. Fix: the shop id is cached for 4 seconds only. Also learned the connection from my machine to Vercel took about 22 s to start (a network issue on my side, not the app), so I checked server speed separately: about 8 s on a cold start.
