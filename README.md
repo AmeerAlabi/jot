@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | **Live demo** | **https://jot-drab.vercel.app** (opens with no sign-in; press **Reset** in the top bar any time) |
-| **Demo video** | see the submission form |
+| **Demo video (2 min 38 s)** | [Watch on Google Drive](https://drive.google.com/file/d/1g398s_BMnRv7PsgP_NdJl32ESpcbm9q7/view?usp=sharing) |
 | **Build log (how the AI agent was used, including its mistakes)** | [AGENT_LOG.md](AGENT_LOG.md) |
 | **Tests** | 41 unit tests + 20 live "golden" sentences, all passing (see [Results](#results-measured-not-promised)) |
 | **Built with** | Next.js 16, React 19, TypeScript, Tailwind 4, Zod, Supabase, Gemini, YarnGPT, Twilio |
