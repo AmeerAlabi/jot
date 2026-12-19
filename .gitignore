@@ -50,3 +50,5 @@ next-env.d.ts
 
 guide.md
 demo/*.log
+
+.vercel

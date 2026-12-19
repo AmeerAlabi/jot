@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Live demo** | `LIVE_DEMO_URL` (opens with no sign-in; press **Reset** in the top bar any time) |
+| **Live demo** | **https://jot-drab.vercel.app** (opens with no sign-in; press **Reset** in the top bar any time) |
 | **Demo video** | see the submission form |
 | **Build log (how the AI agent was used, including its mistakes)** | [AGENT_LOG.md](AGENT_LOG.md) |
 | **Tests** | 41 unit tests + 20 live "golden" sentences, all passing (see [Results](#results-measured-not-promised)) |
@@ -45,7 +45,7 @@ Bookkeeping apps exist, but they ask a busy trader to fill in forms. jot meets h
 
 ## 3. Try it in 3 minutes (a path for judges)
 
-Open the live demo. The shop "Mama Sade Provisions" is already loaded with 8 invented customers. In the chat box, type these one at a time:
+Open the [live demo](https://jot-drab.vercel.app). The first request after a quiet moment can take a few seconds to wake up. The shop "Mama Sade Provisions" is already loaded with 8 invented customers. In the chat box, type these one at a time:
 
 | Type this | What you should see |
 |---|---|
@@ -53,7 +53,7 @@ Open the live demo. The shop "Mama Sade Provisions" is already loaded with 8 inv
 | `Sold 1 sugar 500 naira` | jot **does not book it**. It asks: "sugar at ₦500 looks unusual (last ₦12,500). Is that right?" Tap **No, fix it**. |
 | `Sold 3 bags rice 45k, Sade owes 20k` | jot asks **"Which Sade?"** (there are two). It never picks one silently. |
 | `Mama Tunde paid 500000` | jot asks, because that is more than she owes. |
-| Tap the 📷 button and choose `tests/fixtures/notebook-page1.jpg` | A review sheet: 6 rows, "Page total ₦112,500 vs rows ₦112,500 — matches". Confirm to book them. |
+| Tap the 📷 button and choose the sample page [`tests/fixtures/notebook-page1.jpg`](tests/fixtures/notebook-page1.jpg) (download it from this repo) | A review sheet: 6 rows, "Page total ₦112,500 vs rows ₦112,500 — matches". Confirm to book them. |
 | Tap **Baba Ibeji** in the Books list, then **Credit advice** | A caution band with his on-time rate, average days late, and the balance he owes. |
 | Same sheet, **Send reminder**, choose **Pidgin**, **Write the reminder** | A WhatsApp-ready message with the exact amount. |
 | Same sheet, **Call (demo)**, then **Browser demo** | A polite automated call. Type what the debtor says ("I will pay all of it by Friday"). The promise date and amount are saved. |
